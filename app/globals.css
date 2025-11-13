@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Tajawal Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Tajawal Bold'), url('/fonts/Tajawal-Bold.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tajawal Regular';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: local('Tajawal Regular'), url('/fonts/Tajawal-Regular.woff') format('woff');
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+
+  --font-basic: 'Tajawal Regular', sans-serif;
+  --font-title: 'Tajawal Bold', sans-serif;
+  --font-title-secondary: 'Tajawal Regular', sans-serif;
+  --bs-body-font-family: 'Tajawal Regular', sans-serif;
+
+  --font-size-mini: 15px;
+  --font-size-header: 18px;
+  --font-size-mid: 17px;
+  --font-size-hero: 60px;
+  --font-size-title: 44px;
+  --fz-section-title: 3rem;
+  --fz-content-title: 3.25rem;
+  --font-size-p: 18px;
+  --font-size-basic: 18px;
+  --fs-basic: 18px;
+  --font-size-xl: 20px;
+  --font-size-md: 24px;
+  --fs-xs: 16px;
+  --font-size-sm: 14px;
+
+  --bs-secondary-rgb: 69, 69, 69;
+  --color-primary: #FCD729;
+  --color-secondary: #454545;
+  --color-secondary-2: #656565;
+  --color-secondary-3: #CDCDCD;
+  --color-border: #CDCDCD;
+  --color-white: #fff;
+  --color-background: #F8F7F7;
+  --color-website-background: white;
+  --color-text: #454545;
+  --color-title: white;
+  --color-description: #656565;
+  --color-text-2: #656565;
+  --color-header: #656565;
+  --color-background-light: #fff;
+
+  --br-button: 10px;
+  --br-primary: 4px;
+  --br-container: 27px;
+
+  --margin-section: 125px;
+  --margin-title: 50px;
+
+  --p-container: 60px;
+  --p-container-2: 30px;
+}
+
+:root:lang(en) {
+  --bs-body-font-family: 'Cairo', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-hero: 44px;
+    --font-size-title: 36px;
+    --fz-section-title: 2.75rem;
+    --fz-content-title: 2.25rem;
+    --font-size-md: 18px;
+    --fs-xs: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --fs-basic: 16px;
+    --font-size-hero: 36px;
+    --fz-section-title: 2.25rem;
+    --fz-content-title: 1.75rem;
+    --margin-section: 85px;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 27%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 27%;
+    --primary: 48 98% 58%;
+    --primary-foreground: 0 0% 27%;
+    --secondary: 0 0% 27%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 97%;
+    --accent-foreground: 0 0% 27%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 80%;
+    --input: 0 0% 80%;
+    --ring: 48 98% 58%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 10px;
+  }
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 48 98% 58%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 48 98% 58%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-basic);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.5;
+    background: var(--color-website-background) !important;
+  }
+
+  h1 {
+    font-family: var(--font-title);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-family: var(--font-title-secondary);
+    font-weight: 300;
+  }
+
+  p {
+    font-family: var(--font-basic);
+  }
+
+  strong {
+    font-family: var(--font-title);
+    font-weight: 700;
+  }
+}
+
+[dir="rtl"] .form-control,
+[dir="rtl"] input,
+[dir="rtl"] textarea {
+  text-align: right !important;
+  direction: rtl !important;
+}
